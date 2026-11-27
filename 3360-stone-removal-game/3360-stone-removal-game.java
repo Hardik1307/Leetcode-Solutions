@@ -1,12 +1,12 @@
 class Solution {
     public boolean canAliceWin(int n) {
         int stones =10;
-        boolean at = true;
+        int count=0;
         while(n>=stones){
             n-=stones;
             stones--;
-            at = !at;
+            count++;
         }
-        return !at;
+        return count%2==1;
     }
 }
