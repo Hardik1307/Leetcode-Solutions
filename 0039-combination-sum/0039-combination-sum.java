@@ -1,33 +1,21 @@
 class Solution {
-
     public List<List<Integer>> combinationSum(int[] candidates, int target) {
-
         List<List<Integer>> res = new ArrayList<>();
-        List<Integer> curr = new ArrayList<>();
-
-        backtrack(0, candidates, target, curr, res);
-
+        back(res,new ArrayList<>(),0,target,candidates);
         return res;
     }
-
-    public void backtrack(int index, int[] candidates, int target,
-                          List<Integer> curr,
-                          List<List<Integer>> res) {
-        if (target == 0) {
+    void back(List<List<Integer>> res,List<Integer> curr,int index,int target,int[] candidates){
+        if(target==0){
             res.add(new ArrayList<>(curr));
-            return;
+            return ;
         }
-        for (int i = index; i < candidates.length; i++) {
-
-            if (candidates[i] > target) {
-                continue;
-            }
-
+        for(int i=index;i<candidates.length;i++){
+            if(target<candidates[i]) continue;
             curr.add(candidates[i]);
-
-            backtrack(i, candidates, target - candidates[i], curr, res);
-
-            curr.remove(curr.size() - 1);
+            back(res,curr,i,target-candidates[i],candidates);
+            curr.remove(curr.size()-1);
         }
+
     }
+    
 }
